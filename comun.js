@@ -1,6 +1,6 @@
-// Configuración: copia la URL y la "anon public key" de Supabase (Project Settings → API).
-// La anon key es pública por diseño; la seguridad la dan las políticas RLS de schema.sql.
-const HCE = { supabaseUrl: "", supabaseKey: "", instagram: "hableconella.ca" };
+// Configuración: copia la URL y la llave publishable de Supabase (Project Settings → API).
+// La llave publishable es pública por diseño; la seguridad la dan las políticas RLS de schema.sql.
+const HCE = { supabaseUrl: "https://lmugvgjgapgejhbiyszc.supabase.co", supabaseKey: "sb_publishable_XZ1_vrQt5eb57LC57hXlUw_O429Pejn", instagram: "hableconella.ca" };
 
 const db = HCE.supabaseUrl ? supabase.createClient(HCE.supabaseUrl, HCE.supabaseKey) : null;
 
