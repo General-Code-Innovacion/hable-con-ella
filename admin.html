@@ -18,6 +18,10 @@
   .boton.wa.enviado { opacity: .5; }
   #form-funcion { background: var(--panel); border: 1px solid var(--linea); padding: 20px; }
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .con-vista { display: grid; grid-template-columns: 1fr 240px; gap: 24px; align-items: start; }
+  #f-vista { pointer-events: none; }
+  input[type=file] { padding: 8px 0; border: 0; }
+  @media (max-width: 720px) { .con-vista { grid-template-columns: 1fr; } #f-vista { max-width: 260px; } }
   @media (max-width: 560px) { .dos { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -37,11 +41,16 @@
   <div id="panel" hidden>
     <form id="form-funcion">
       <div class="kick" id="f-modo">Nueva función</div>
-      <div class="dos">
-        <div><label for="f-pelicula">Película</label><input id="f-pelicula" required></div>
-        <div><label for="f-fecha">Fecha y hora</label><input id="f-fecha" type="datetime-local" required></div>
-        <div><label for="f-detalle">Detalle (director · año · duración)</label><input id="f-detalle"></div>
-        <div><label for="f-poster">URL del póster (opcional)</label><input id="f-poster" type="url"></div>
+      <div class="con-vista">
+        <div class="dos">
+          <div><label for="f-pelicula">Película</label><input id="f-pelicula" required></div>
+          <div><label for="f-fecha">Fecha y hora</label><input id="f-fecha" type="datetime-local" required></div>
+          <div><label for="f-detalle">Detalle (director · país · año · duración)</label><input id="f-detalle"></div>
+          <div><label for="f-aviso">Etiqueta (opcional, p. ej. Función secreta)</label><input id="f-aviso" maxlength="40"></div>
+          <div><label for="f-archivo">Imagen: súbela…</label><input id="f-archivo" type="file" accept="image/jpeg,image/png,image/webp"></div>
+          <div><label for="f-poster">…o pega su link</label><input id="f-poster" type="url" placeholder="https://"></div>
+        </div>
+        <div><label>Así se verá en la cartelera</label><div id="f-vista"></div></div>
       </div>
       <p class="error" id="f-error"></p>
       <div class="acciones"><button>Guardar</button><button type="button" class="sec" id="f-limpiar">Limpiar</button></div>
@@ -52,7 +61,7 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="comun.js?v=3"></script>
-<script src="admin.js?v=2"></script>
+<script src="comun.js?v=4"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>

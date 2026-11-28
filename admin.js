@@ -18,7 +18,7 @@ async function entrar() {
   const { data } = await db.rpc("es_admin");
   if (!data) { await db.auth.signOut(); $("l-error").textContent = "Esta cuenta no es administradora."; return; }
   $("login").hidden = true; $("panel").hidden = false; $("salir").hidden = false;
-  cargar();
+  vista(); cargar();
 }
 
 async function cargar() {
@@ -55,10 +55,30 @@ function editar(id) {
   $("f-fecha").value = aLocal(editando.fecha);
   $("f-detalle").value = editando.detalle || "";
   $("f-poster").value = editando.poster_url || "";
+  $("f-aviso").value = editando.aviso || "";
+  $("f-archivo").value = "";
+  vista();
   scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function limpiar() { editando = null; $("form-funcion").reset(); $("f-modo").textContent = "Nueva función"; $("f-error").textContent = ""; }
+function limpiar() { editando = null; $("form-funcion").reset(); $("f-modo").textContent = "Nueva función"; $("f-error").textContent = ""; vista(); }
+
+// Vista previa: la misma tarjeta de la cartelera con lo que lleva el formulario.
+let urlLocal = null;
+function vista() {
+  const archivo = $("f-archivo").files[0];
+  if (urlLocal) URL.revokeObjectURL(urlLocal);
+  urlLocal = archivo ? URL.createObjectURL(archivo) : null;
+  $("f-vista").innerHTML = tarjeta({
+    pelicula: $("f-pelicula").value.trim() || "Película",
+    detalle: $("f-detalle").value.trim(),
+    fecha: $("f-fecha").value ? new Date($("f-fecha").value) : new Date(Date.now() + 864e5),
+    poster_url: urlLocal || $("f-poster").value.trim(),
+    aviso: $("f-aviso").value.trim(),
+    estado: editando?.estado || "activa",
+  });
+}
+$("form-funcion").oninput = vista;
 
 async function cambiarEstado(id) {
   const f = funciones.find(x => x.id === id);
@@ -71,15 +91,30 @@ async function cambiarEstado(id) {
 $("form-funcion").onsubmit = async e => {
   e.preventDefault();
   const fecha = new Date($("f-fecha").value).toISOString();
-  const datos = { pelicula: $("f-pelicula").value.trim(), fecha, detalle: $("f-detalle").value.trim() || null, poster_url: $("f-poster").value.trim() || null };
+  const datos = { pelicula: $("f-pelicula").value.trim(), fecha, detalle: $("f-detalle").value.trim() || null,
+    poster_url: $("f-poster").value.trim() || null, aviso: $("f-aviso").value.trim() || null };
   if (editando && new Date(editando.fecha).getTime() !== new Date(fecha).getTime())
     datos.aviso = `Nuevo horario (antes ${fmtDia(editando.fecha)}, ${fmtHora(editando.fecha)})`;
+  const boton = e.submitter; boton.disabled = true; boton.textContent = "Guardando…";
+  const error = await guardar(datos, $("f-archivo").files[0]);
+  boton.disabled = false; boton.textContent = "Guardar";
+  if (error) return ($("f-error").textContent = error);
+  limpiar(); cargar();
+};
+
+// Si hay archivo, se sube al bucket "posters" y su URL pública reemplaza al link.
+async function guardar(datos, archivo) {
+  if (archivo) {
+    const ruta = `${crypto.randomUUID()}.${archivo.name.split(".").pop().toLowerCase()}`;
+    const { error } = await db.storage.from("posters").upload(ruta, archivo, { contentType: archivo.type });
+    if (error) return `No se pudo subir la imagen: ${error.message}`;
+    datos.poster_url = db.storage.from("posters").getPublicUrl(ruta).data.publicUrl;
+  }
   const { error } = editando
     ? await db.from("funciones").update(datos).eq("id", editando.id)
     : await db.from("funciones").insert(datos);
-  if (error) return ($("f-error").textContent = error.message);
-  limpiar(); cargar();
-};
+  return error?.message;
+}
 
 $("f-limpiar").onclick = limpiar;
 $("salir").onclick = async e => { e.preventDefault(); await db.auth.signOut(); location.reload(); };

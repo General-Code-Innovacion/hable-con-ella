@@ -57,3 +57,11 @@ from (values
   ('Carol', 'Todd Haynes · Reino Unido · 2015 · 118 min', '2027-01-14 18:30', 'carol', null),
   ('Fargo', 'Joel Coen · Reino Unido · 1996 · 98 min', '2027-01-14 18:30', 'fargo', null)
 ) as v (pelicula, detalle, fecha, img, aviso);
+
+-- Pósters subidos desde el panel: bucket público (cualquiera los ve), solo admins suben.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('posters', 'posters', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do nothing;
+
+create policy "admin sube posters" on storage.objects for insert to authenticated
+  with check (bucket_id = 'posters' and public.es_admin());
