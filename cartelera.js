@@ -8,11 +8,11 @@ const perfil = `https://www.instagram.com/${HCE.instagram}`;
 ig.href = ig2.href = perfil; ig2.textContent = "@" + HCE.instagram;
 anio.textContent = new Date().getFullYear();
 
-// Sin Supabase configurado se muestra un ejemplo para poder ver el diseño.
+// Sin Supabase configurado se muestra esta cartelera fija (la misma que siembra schema.sql).
 const EJEMPLO = [
-  { id: "e1", pelicula: "Hable con ella", detalle: "Pedro Almodóvar · 2002 · 112 min", fecha: new Date(Date.now() + 2 * 864e5).setHours(20, 0), estado: "activa" },
-  { id: "e2", pelicula: "Todo sobre mi madre", detalle: "Pedro Almodóvar · 1999 · 101 min", fecha: new Date(Date.now() + 3 * 864e5).setHours(19, 0), estado: "activa", aviso: "Nuevo horario" },
-  { id: "e3", pelicula: "Y tu mamá también", detalle: "Alfonso Cuarón · 2001 · 106 min", fecha: new Date(Date.now() + 4 * 864e5).setHours(18, 30), estado: "cancelada" },
+  { id: "e1", pelicula: "The Fly", detalle: "David Cronenberg · USA · 1986 · 96 min", fecha: new Date(2026, 10, 5, 18, 30), estado: "activa" },
+  { id: "e2", pelicula: "La bola negra", detalle: "Javier Ambrossi, Javier Calvo · España, Francia · 2026 · 159 min", fecha: new Date(2026, 10, 11, 18, 15), estado: "activa", aviso: "Función secreta" },
+  { id: "e3", pelicula: "Primetime", detalle: "Lance Oppenheim · USA · 2026 · 110 min", fecha: new Date(2026, 10, 11, 18, 15), estado: "activa" },
 ];
 
 let funciones = [], actual = null;

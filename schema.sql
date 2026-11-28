@@ -42,8 +42,8 @@ create policy "reservar" on reservas for insert to anon, authenticated
 create policy "admin lee reservas" on reservas for select to authenticated using (es_admin());
 create policy "admin borra reservas" on reservas for delete to authenticated using (es_admin());
 
--- Funciones de EJEMPLO: bórralas o edítalas desde el panel.
-insert into funciones (pelicula, detalle, fecha) values
-  ('Hable con ella', 'Pedro Almodóvar · 2002 · 112 min', date_trunc('day', now()) + interval '2 days 20 hours'),
-  ('Todo sobre mi madre', 'Pedro Almodóvar · 1999 · 101 min', date_trunc('day', now()) + interval '3 days 19 hours'),
-  ('Y tu mamá también', 'Alfonso Cuarón · 2001 · 106 min', date_trunc('day', now()) + interval '4 days 18 hours 30 minutes');
+-- Cartelera inicial (del Canva): edítala desde el panel.
+insert into funciones (pelicula, detalle, fecha, aviso) values
+  ('The Fly', 'David Cronenberg · USA · 1986 · 96 min', '2026-11-05 18:30 America/Mazatlan', null),
+  ('La bola negra', 'Javier Ambrossi, Javier Calvo · España, Francia · 2026 · 159 min', '2026-11-11 18:15 America/Mazatlan', 'Función secreta'),
+  ('Primetime', 'Lance Oppenheim · USA · 2026 · 110 min', '2026-11-11 18:15 America/Mazatlan', null);
