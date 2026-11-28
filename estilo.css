@@ -41,6 +41,9 @@ h2 { font: 500 15px var(--label); letter-spacing: .25em; text-transform: upperca
 .etiqueta.cancelada { background: var(--acento); }
 .cancelada-card { opacity: .55; }
 .cancelada-card .hora { text-decoration: line-through; }
+.pasada-card { opacity: .45; }
+.pasada-card .poster { filter: grayscale(1); }
+.etiqueta.pasada { background: var(--tenue); color: #111; }
 
 button, .boton { font: 600 15px var(--label); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
   background: var(--texto); color: var(--fondo); border: 0; padding: 12px 18px; text-decoration: none; text-align: center; display: inline-block; }

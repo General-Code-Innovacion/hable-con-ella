@@ -36,16 +36,16 @@ async function cargar() {
 }
 
 function tarjeta(f) {
-  const cancelada = f.estado === "cancelada";
-  return `<article class="funcion ${cancelada ? "cancelada-card" : ""}">
+  const cancelada = f.estado === "cancelada", pasada = new Date(f.fecha) < new Date();
+  return `<article class="funcion ${cancelada ? "cancelada-card" : pasada ? "pasada-card" : ""}">
     <div class="poster ${f.poster_url ? "" : "vacio"}" style="${f.poster_url ? `background-image:url('${encodeURI(f.poster_url)}')` : ""}">${f.poster_url ? "" : esc(f.pelicula)}</div>
     <div class="info">
-      ${cancelada ? `<span class="etiqueta cancelada">Cancelada</span>` : f.aviso ? `<span class="etiqueta aviso">${esc(f.aviso)}</span>` : ""}
+      ${cancelada ? `<span class="etiqueta cancelada">Cancelada</span>` : pasada ? `<span class="etiqueta pasada">Función pasada</span>` : f.aviso ? `<span class="etiqueta aviso">${esc(f.aviso)}</span>` : ""}
       <h3>${esc(f.pelicula)}</h3>
       ${f.detalle ? `<div class="detalle">${esc(f.detalle)}</div>` : ""}
       <div class="dia">${esc(fmtDia(f.fecha))}</div>
       <div class="hora">${fmtHora(f.fecha)}</div>
-      ${cancelada ? "" : `<button onclick="abrir('${f.id}')">Reservar</button>`}
+      ${cancelada || pasada ? "" : `<button onclick="abrir('${f.id}')">Reservar</button>`}
     </div></article>`;
 }
 
