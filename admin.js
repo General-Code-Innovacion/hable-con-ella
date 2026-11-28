@@ -16,7 +16,8 @@ function mensajeWa(f, r) {
 
 async function entrar() {
   const { data } = await db.rpc("es_admin");
-  if (!data) { await db.auth.signOut(); $("l-error").textContent = "Esta cuenta no es administradora."; return; }
+  // Sin cerrar sesión: una cuenta de cliente sigue con su sesión en la cartelera.
+  if (!data) return ($("l-error").textContent = "Esta cuenta no es administradora. Puedes entrar con otra.");
   $("login").hidden = true; $("panel").hidden = false; $("salir").hidden = false;
   vista(); cargar();
 }

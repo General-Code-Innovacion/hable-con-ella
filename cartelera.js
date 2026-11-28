@@ -35,7 +35,47 @@ async function cargar() {
   cartelera.innerHTML = `<div class="grilla">${funciones.map(tarjeta).join("")}</div>`;
 }
 
+// Cuenta: con sesión, la reserva ya trae nombre y WhatsApp; los admins ven el enlace al panel.
+let usuario = null, registro = false;
+const [navCuenta, navPanel, c_error] = ["nav-cuenta", "nav-panel", "c-error"].map($);
+
+function modoCuenta(reg) {
+  registro = reg; $("c-registro").hidden = !reg; $("c-nombre").required = $("c-tel").required = reg;
+  $("c-titulo").textContent = $("c-enviar").textContent = reg ? "Crear cuenta" : "Entrar";
+  $("c-clave").autocomplete = reg ? "new-password" : "current-password";
+  $("c-cambiar").textContent = reg ? "¿Ya tienes cuenta? Entra" : "¿No tienes cuenta? Regístrate";
+  c_error.textContent = "";
+}
+$("c-cambiar").onclick = e => { e.preventDefault(); modoCuenta(!registro); };
+navCuenta.onclick = e => { e.preventDefault(); if (usuario) return db.auth.signOut(); modoCuenta(false); cuenta.showModal(); };
+
+$("form-cuenta").onsubmit = async e => {
+  e.preventDefault();
+  const email = $("c-correo").value.trim(), password = $("c-clave").value;
+  if (!registro) {
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    return error ? (c_error.textContent = "Correo o contraseña incorrectos.") : cuenta.close();
+  }
+  const whatsapp = $("c-tel").value.replace(/\D/g, "");
+  if (whatsapp.length < 10 || whatsapp.length > 15) return (c_error.textContent = "Escribe tu WhatsApp a 10 dígitos.");
+  const { data, error } = await db.auth.signUp({ email, password,
+    options: { data: { nombre: $("c-nombre").value.trim(), whatsapp }, emailRedirectTo: location.origin + location.pathname } });
+  if (error) return (c_error.textContent = /already/i.test(error.message) ? "Ese correo ya tiene cuenta: entra con él." : "No se pudo crear la cuenta: " + error.message);
+  // Sin sesión = Supabase pide confirmar el correo antes de entrar.
+  if (!data.session) return (c_error.textContent = "Te enviamos un correo para confirmar tu cuenta. Ábrelo y después entra.");
+  cuenta.close();
+};
+
+if (db) db.auth.onAuthStateChange((_, sesion) => {
+  usuario = sesion?.user || null;
+  navCuenta.hidden = false; navCuenta.textContent = usuario ? "Salir" : "Entrar"; navPanel.hidden = true;
+  // Llamar a Supabase dentro de este aviso puede trabarse: se difiere.
+  if (usuario) setTimeout(async () => (navPanel.hidden = !(await db.rpc("es_admin")).data));
+});
+
 function abrir(id) {
+  const m = usuario?.user_metadata;
+  if (m) { r_nombre.value ||= m.nombre || ""; r_tel.value ||= m.whatsapp || ""; }
   actual = funciones.find(f => f.id === id);
   r_titulo.textContent = actual.pelicula;
   r_cuando.textContent = `${fmtDia(actual.fecha)} · ${fmtHora(actual.fecha)}`;

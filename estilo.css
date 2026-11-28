@@ -19,6 +19,7 @@ header .envoltura { display: flex; align-items: center; justify-content: space-b
 .logo span { color: var(--acento); }
 nav a { font: 500 14px var(--label); text-transform: uppercase; letter-spacing: .12em; text-decoration: none; color: var(--tenue); margin-left: 20px; }
 nav a:hover { color: var(--texto); }
+@media (max-width: 480px) { nav a { margin-left: 14px; letter-spacing: .06em; } nav a[href="#cartelera"] { display: none; } }
 
 .hero { padding: 64px 0 40px; }
 .kick { font: 500 13px var(--label); letter-spacing: .3em; text-transform: uppercase; color: var(--acento); }

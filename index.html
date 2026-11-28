@@ -7,12 +7,12 @@
 <meta name="description" content="Cartelera y reservas de Hable con ella.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Archivo+Black&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <header><div class="envoltura">
   <a class="logo" href="./">Hable <span>con</span> ella</a>
-  <nav><a href="#cartelera">Cartelera</a><a id="ig" target="_blank" rel="noopener">Instagram</a></nav>
+  <nav><a href="#cartelera">Cartelera</a><a id="ig" target="_blank" rel="noopener">Instagram</a><a href="admin.html" id="nav-panel" hidden>Panel</a><a href="#" id="nav-cuenta" hidden>Entrar</a></nav>
 </div></header>
 
 <main class="envoltura">
@@ -39,10 +39,25 @@
   </div>
 </dialog>
 
+<dialog id="cuenta">
+  <form id="form-cuenta">
+    <div class="kick" id="c-titulo">Entrar</div>
+    <div id="c-registro" hidden>
+      <label for="c-nombre">Nombre</label><input id="c-nombre" maxlength="80" autocomplete="name">
+      <label for="c-tel">WhatsApp</label><input id="c-tel" type="tel" inputmode="tel" placeholder="667 123 4567" autocomplete="tel">
+    </div>
+    <label for="c-correo">Correo</label><input id="c-correo" type="email" required autocomplete="email">
+    <label for="c-clave">Contraseña</label><input id="c-clave" type="password" required minlength="6" autocomplete="current-password">
+    <p class="error" id="c-error"></p>
+    <div class="acciones"><button id="c-enviar">Entrar</button><button type="button" class="sec" onclick="cuenta.close()">Cerrar</button></div>
+    <p class="nota"><a href="#" id="c-cambiar">¿No tienes cuenta? Regístrate</a></p>
+  </form>
+</dialog>
+
 <footer><div class="envoltura">© <span id="anio"></span> Hable con ella · Reservas por <a id="ig2" target="_blank" rel="noopener"></a></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="comun.js?v=4"></script>
-<script src="cartelera.js?v=6"></script>
+<script src="cartelera.js?v=7"></script>
 </body>
 </html>
