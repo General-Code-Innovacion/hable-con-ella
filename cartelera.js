@@ -10,10 +10,16 @@ anio.textContent = new Date().getFullYear();
 
 // Sin Supabase configurado se muestra esta cartelera fija (la misma que siembra schema.sql).
 const EJEMPLO = [
-  { id: "e1", pelicula: "The Fly", detalle: "David Cronenberg · USA · 1986 · 96 min", fecha: new Date(2026, 10, 5, 18, 30), estado: "activa" },
-  { id: "e2", pelicula: "La bola negra", detalle: "Javier Ambrossi, Javier Calvo · España, Francia · 2026 · 159 min", fecha: new Date(2026, 10, 11, 18, 15), estado: "activa", aviso: "Función secreta" },
-  { id: "e3", pelicula: "Primetime", detalle: "Lance Oppenheim · USA · 2026 · 110 min", fecha: new Date(2026, 10, 11, 18, 15), estado: "activa" },
-];
+  ["The Fly", "David Cronenberg · USA · 1986 · 96 min", new Date(2026, 10, 5, 18, 30), "the-fly"],
+  ["La bola negra", "Javier Ambrossi, Javier Calvo · España, Francia · 2026 · 159 min", new Date(2026, 10, 11, 18, 15), "la-bola-negra", "Función secreta"],
+  ["Primetime", "Lance Oppenheim · USA · 2026 · 110 min", new Date(2026, 10, 11, 18, 15), "primetime"],
+  ["Videodrome", "David Cronenberg · Canadá · 1983 · 88 min", new Date(2026, 10, 12, 18, 30), "videodrome"],
+  ["Crash", "David Cronenberg · Canadá · 1996 · 100 min", new Date(2026, 10, 19, 18, 30), "crash"],
+  ["eXistenZ", "David Cronenberg · Canadá · 1999 · 97 min", new Date(2026, 10, 26, 18, 30), "existenz"],
+  ["Eyes Wide Shut", "Stanley Kubrick · Reino Unido · 1999 · 159 min", new Date(2027, 0, 14, 18, 30), "eyes-wide-shut"],
+  ["Carol", "Todd Haynes · Reino Unido · 2015 · 118 min", new Date(2027, 0, 14, 18, 30), "carol"],
+  ["Fargo", "Joel Coen · Reino Unido · 1996 · 98 min", new Date(2027, 0, 14, 18, 30), "fargo"],
+].map(([pelicula, detalle, fecha, img, aviso], i) => ({ id: "e" + i, pelicula, detalle, fecha, poster_url: `img/${img}.jpg`, estado: "activa", aviso }));
 
 let funciones = [], actual = null;
 

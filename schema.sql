@@ -43,7 +43,17 @@ create policy "admin lee reservas" on reservas for select to authenticated using
 create policy "admin borra reservas" on reservas for delete to authenticated using (es_admin());
 
 -- Cartelera inicial (del Canva): edítala desde el panel.
-insert into funciones (pelicula, detalle, fecha, aviso) values
-  ('The Fly', 'David Cronenberg · USA · 1986 · 96 min', '2026-11-05 18:30 America/Mazatlan', null),
-  ('La bola negra', 'Javier Ambrossi, Javier Calvo · España, Francia · 2026 · 159 min', '2026-11-11 18:15 America/Mazatlan', 'Función secreta'),
-  ('Primetime', 'Lance Oppenheim · USA · 2026 · 110 min', '2026-11-11 18:15 America/Mazatlan', null);
+insert into funciones (pelicula, detalle, fecha, poster_url, aviso)
+select pelicula, detalle, (fecha || ' America/Mazatlan')::timestamptz,
+       'https://general-code-innovacion.github.io/hable-con-ella/img/' || img || '.jpg', aviso
+from (values
+  ('The Fly', 'David Cronenberg · USA · 1986 · 96 min', '2026-11-05 18:30', 'the-fly', null),
+  ('La bola negra', 'Javier Ambrossi, Javier Calvo · España, Francia · 2026 · 159 min', '2026-11-11 18:15', 'la-bola-negra', 'Función secreta'),
+  ('Primetime', 'Lance Oppenheim · USA · 2026 · 110 min', '2026-11-11 18:15', 'primetime', null),
+  ('Videodrome', 'David Cronenberg · Canadá · 1983 · 88 min', '2026-11-12 18:30', 'videodrome', null),
+  ('Crash', 'David Cronenberg · Canadá · 1996 · 100 min', '2026-11-19 18:30', 'crash', null),
+  ('eXistenZ', 'David Cronenberg · Canadá · 1999 · 97 min', '2026-11-26 18:30', 'existenz', null),
+  ('Eyes Wide Shut', 'Stanley Kubrick · Reino Unido · 1999 · 159 min', '2027-01-14 18:30', 'eyes-wide-shut', null),
+  ('Carol', 'Todd Haynes · Reino Unido · 2015 · 118 min', '2027-01-14 18:30', 'carol', null),
+  ('Fargo', 'Joel Coen · Reino Unido · 1996 · 98 min', '2027-01-14 18:30', 'fargo', null)
+) as v (pelicula, detalle, fecha, img, aviso);
