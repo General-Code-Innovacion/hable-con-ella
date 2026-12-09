@@ -1,6 +1,6 @@
 :root {
-  --fondo: #0e0c0a; --panel: #171411; --linea: #2e2924; --texto: #f4f1ea; --tenue: #9a948a;
-  --acento: #c8102e; --aviso: #e8b84a;
+  --fondo: #000; --panel: #0d0d0d; --linea: #333; --texto: #fff; --tenue: #999;
+  --acento: #fff; --aviso: #fff; /* blanco y negro */
   --display: "Archivo Black", sans-serif; --label: "Oswald", sans-serif; --body: "Archivo", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -16,7 +16,7 @@ a { color: inherit; }
 header { border-bottom: 1px solid var(--linea); }
 header .envoltura { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
 .logo { font: 22px/1 var(--display); letter-spacing: -.02em; text-transform: uppercase; text-decoration: none; }
-.logo span { color: var(--acento); }
+.logo span { color: var(--tenue); }
 nav a { font: 500 14px var(--label); text-transform: uppercase; letter-spacing: .12em; text-decoration: none; color: var(--tenue); margin-left: 20px; }
 nav a:hover { color: var(--texto); }
 @media (max-width: 480px) { nav a { margin-left: 14px; letter-spacing: .06em; } nav a[href="#cartelera"] { display: none; } }
@@ -29,7 +29,7 @@ h2 { font: 500 15px var(--label); letter-spacing: .25em; text-transform: upperca
 
 .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
 .funcion { background: var(--panel); border: 1px solid var(--linea); display: flex; flex-direction: column; }
-.poster { aspect-ratio: 2/3; background: #221d18 center/cover; display: flex; align-items: flex-end; padding: 16px;
+.poster { aspect-ratio: 2/3; background: #1a1a1a center/cover; filter: grayscale(1); display: flex; align-items: flex-end; padding: 16px;
           font: 28px/1 var(--display); text-transform: uppercase; overflow: hidden; }
 .funcion .info { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .funcion h3 { font: 20px/1.1 var(--display); margin: 0; text-transform: uppercase; }
@@ -39,7 +39,7 @@ h2 { font: 500 15px var(--label); letter-spacing: .25em; text-transform: upperca
 .hora { font: 600 26px var(--label); }
 .etiqueta { align-self: flex-start; font: 500 12px var(--label); letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; }
 .etiqueta.aviso { background: var(--aviso); color: #111; }
-.etiqueta.cancelada { background: var(--acento); }
+.etiqueta.cancelada { background: var(--acento); color: var(--fondo); }
 .cancelada-card { opacity: .55; }
 .cancelada-card .hora { text-decoration: line-through; }
 .pasada-card { opacity: .45; }
@@ -48,7 +48,7 @@ h2 { font: 500 15px var(--label); letter-spacing: .25em; text-transform: upperca
 
 button, .boton { font: 600 15px var(--label); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
   background: var(--texto); color: var(--fondo); border: 0; padding: 12px 18px; text-decoration: none; text-align: center; display: inline-block; }
-button:hover, .boton:hover { background: var(--acento); color: var(--texto); }
+button:hover, .boton:hover { background: var(--fondo); color: var(--texto); box-shadow: inset 0 0 0 1px var(--texto); }
 button.sec { background: transparent; color: var(--texto); border: 1px solid var(--linea); }
 .funcion button { margin-top: auto; }
 
